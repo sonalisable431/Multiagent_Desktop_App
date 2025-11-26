@@ -1,0 +1,160 @@
+/* RESET */
+body, h1, h2, p {
+    margin: 0;
+    padding: 0;
+}
+
+/* GLOBAL */
+body {
+    background: #f0f3fa;
+    font-family: "Inter", sans-serif;
+    color: #1e293b;
+}
+
+/* HEADER */
+.header-banner {
+    text-align: center;
+    padding: 30px 20px 20px;
+}
+
+.header-banner h1 {
+    font-size: 32px;
+    font-weight: 700;
+    margin-bottom: 6px;
+}
+
+.header-banner p {
+    color: #475569;
+}
+
+/* WRAPPER */
+.wrapper {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 25px;
+}
+
+/* CARD */
+.card {
+    background: white;
+    border-radius: 14px;
+    padding: 40px;
+    box-shadow: 0 12px 40px rgba(0,0,0,0.08);
+}
+
+/* SECTION TITLE */
+.section-title {
+    font-size: 20px;
+    font-weight: 600;
+    margin-top: 35px;
+    margin-bottom: 15px;
+    color: #334155;
+}
+
+/* FORM GRID & SPACING */
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 28px 40px; /* BIGGER spacing */
+    margin-bottom: 20px; /* EXTRA spacing under rows */
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 25px; /* SPACE between standalone blocks */
+}
+
+.full {
+    grid-column: 1 / -1;
+}
+
+/* LABEL */
+label {
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: #475569;
+}
+
+/* INPUTS */
+input,
+textarea {
+    border: 1px solid #cbd5e1;
+    background: #f8fafc;
+    padding: 14px;
+    border-radius: 8px;
+    font-size: 14px;
+    transition: all 0.2s ease;
+    font-family: inherit;
+}
+
+/* TEXTAREA HEIGHT */
+textarea {
+    min-height: 160px;
+}
+
+/* FOCUS EFFECT */
+input:focus,
+textarea:focus {
+    outline: none;
+    border-color: #2563eb;
+    background: #ffffff;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+/* BUTTON ROW */
+.button-row {
+    display: flex;
+    justify-content: flex-end;
+    gap: 14px;
+    margin-top: 30px;
+}
+
+/* BUTTON STYLING */
+.btn {
+    padding: 12px 24px;
+    border-radius: 8px;
+    border: none;
+    font-size: 14px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.btn.primary {
+    background: #2563eb;
+    color: white;
+}
+.btn.primary:hover {
+    background: #1d4ed8;
+}
+
+.btn.secondary {
+    background: #e2e8f0;
+    color: #1e293b;
+}
+.btn.secondary:hover {
+    background: #cbd5e1;
+}
+
+/* STATUS */
+.status {
+    margin-top: 14px;
+    font-size: 14px;
+}
+
+.status.success {
+    color: #15803d;
+}
+
+.status.error {
+    color: #b91c1c;
+}
+
+/* RESPONSIVE FIXES */
+@media (max-width: 700px) {
+    .form-row {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+}

@@ -1,0 +1,15 @@
+{
+  "name": "desktop_app",
+  "productName": "Agentic AI",
+  "version": "1.0.0",
+  "description": "To make the multi agent Lmabda",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron ."
+  },
+  "author": "Sonali",
+  "license": "ISC",
+  "dependencies": {
+    "electron": "^39.2.3"
+  }
+}

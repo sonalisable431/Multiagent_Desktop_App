@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Multi Agent Lambda</title>
+
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="wrapper">
+
+    <div class="header-banner">
+        <h1>⚡ Multi Agent Lambda </h1>
+        <p>Generate Multiagent Lambda project</p>
+    </div>
+
+    <div class="card">
+
+        <!-- Section 1 -->
+        <h2 class="section-title">📁 Project Details</h2>
+
+        <div class="form-row">
+            <div class="form-group">
+                <label for="lambdaName">Lambda Name</label>
+                <input type="text" id="lambdaName" placeholder="example-lambda-service" required>
+            </div>
+
+            <div class="form-group">
+                <label for="location">Project Location</label>
+                <input type="text" id="location" placeholder="C:\\Users\\you\\projects\\">
+            </div>
+        </div>
+
+        <!-- Section 2 -->
+        <h2 class="section-title">📥 Input Schema</h2>
+
+        <div class="form-group full">
+            <label for="inputSchema">JSON Schema</label>
+            <textarea id="inputSchema" placeholder="Paste your input JSON schema here..."></textarea>
+        </div>
+
+        <!-- Section 3 -->
+        <h2 class="section-title">📤 Output Schema</h2>
+
+        <div class="form-group full">
+            <label for="outputSchema">JSON Schema</label>
+            <textarea id="outputSchema" placeholder="Paste your output JSON schema here..."></textarea>
+        </div>
+
+        <!-- Section 4 -->
+        <h2 class="section-title">🔀 Mapping Configuration</h2>
+
+        <div class="form-group full">
+            <label for="mappingDoc">Mapping Document (source → target)</label>
+            <textarea id="mappingDoc" placeholder='{
+  "id": "eventId",
+  "userId": "customer.id"
+}'></textarea>
+        </div>
+
+        <div class="form-row">
+            <div class="form-group">
+                <label for="sourceInterfaceName">Source Interface Name</label>
+                <input type="text" id="sourceInterfaceName" placeholder="InputPayload">
+            </div>
+
+            <div class="form-group">
+                <label for="targetInterfaceName">Target Interface Name</label>
+                <input type="text" id="targetInterfaceName" placeholder="OutputPayload">
+            </div>
+        </div>
+
+        <div class="form-group full">
+            <label for="requiredFields">Required Fields</label>
+            <input type="text" id="requiredFields" placeholder="eventId, customer.id, transaction.amount">
+        </div>
+
+        <!-- Section 5 -->
+        <h2 class="section-title">🌐 Third-Party API (Optional)</h2>
+
+        <div class="form-group full">
+            <label for="apiUrl">API URL</label>
+            <input type="text" id="apiUrl" placeholder="https://api.example.com/status">
+        </div>
+
+        <!-- Buttons -->
+        <div class="button-row">
+            <button type="button" class="btn secondary" id="resetBtn">Reset</button>
+            <button type="submit" class="btn primary">Generate Lambda</button>
+        </div>
+
+        <div id="status" class="status"></div>
+
+    </div>
+</div>
+
+</body>
+</html>

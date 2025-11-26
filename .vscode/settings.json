@@ -1,0 +1,7 @@
+{
+    "html.format.indentHandlebars": true,
+    "html.format.indentInnerHtml": true,
+    "html.format.templating": true,
+    "html.suggest.hideEndTagSuggestions": true,
+    "editor.linkedEditing": true
+}
