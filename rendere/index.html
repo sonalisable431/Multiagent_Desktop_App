@@ -13,13 +13,17 @@
 
     <div class="header-banner">
         <h1>⚡ Multi Agent Lambda </h1>
-        <p>Generate Multiagent Lambda project</p>
+        <p>Generate Multiagent Lambda project with ease</p>
+        <small style="color: rgba(255,255,255,0.7); font-size: 14px;">Ensure the agentic-ai server is running on localhost:5000</small>
+        <button id="themeToggle" class="theme-btn">🌙 Dark Mode</button>
     </div>
 
     <div class="card">
 
+        <form>
+
         <!-- Section 1 -->
-        <h2 class="section-title">📁 Project Details</h2>
+        <h2 class="section-title">📁 Project Configuration</h2>
 
         <div class="form-row">
             <div class="form-group">
@@ -29,12 +33,15 @@
 
             <div class="form-group">
                 <label for="location">Project Location</label>
-                <input type="text" id="location" placeholder="C:\\Users\\you\\projects\\">
+                <div class="input-with-button">
+                    <input type="text" id="location" placeholder="C:\\Users\\you\\projects\\">
+                    <button type="button" id="browseBtn">Browse</button>
+                </div>
             </div>
         </div>
 
         <!-- Section 2 -->
-        <h2 class="section-title">📥 Input Schema</h2>
+        <h2 class="section-title">📥 Input Schema Definition</h2>
 
         <div class="form-group full">
             <label for="inputSchema">JSON Schema</label>
@@ -42,7 +49,7 @@
         </div>
 
         <!-- Section 3 -->
-        <h2 class="section-title">📤 Output Schema</h2>
+        <h2 class="section-title">📤 Output Schema Definition</h2>
 
         <div class="form-group full">
             <label for="outputSchema">JSON Schema</label>
@@ -50,7 +57,7 @@
         </div>
 
         <!-- Section 4 -->
-        <h2 class="section-title">🔀 Mapping Configuration</h2>
+        <h2 class="section-title">🔀 Data Mapping Rules</h2>
 
         <div class="form-group full">
             <label for="mappingDoc">Mapping Document (source → target)</label>
@@ -78,12 +85,13 @@
         </div>
 
         <!-- Section 5 -->
-        <h2 class="section-title">🌐 Third-Party API (Optional)</h2>
+        <h2 class="section-title">🔧 Environment Variables</h2>
 
-        <div class="form-group full">
-            <label for="apiUrl">API URL</label>
-            <input type="text" id="apiUrl" placeholder="https://api.example.com/status">
+        <div id="envVarsContainer">
+            <!-- Dynamic env var fields will be added here -->
         </div>
+
+        <button type="button" id="addEnvVarBtn" class="btn secondary" style="margin-top: 10px;">Add Environment Variable</button>
 
         <!-- Buttons -->
         <div class="button-row">
@@ -93,8 +101,157 @@
 
         <div id="status" class="status"></div>
 
+        </form>
+
     </div>
 </div>
+
+<script>
+// Theme toggle
+const themeToggle = document.getElementById('themeToggle');
+const body = document.body;
+
+function setTheme(theme) {
+    body.setAttribute('data-theme', theme);
+    localStorage.setItem('theme', theme);
+    themeToggle.textContent = theme === 'dark' ? '☀️ Light Mode' : '🌙 Dark Mode';
+}
+
+// Load theme from localStorage or default to light
+const savedTheme = localStorage.getItem('theme') || 'light';
+setTheme(savedTheme);
+
+themeToggle.addEventListener('click', () => {
+    const currentTheme = body.getAttribute('data-theme') || 'light';
+    const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+    setTheme(newTheme);
+});
+
+// Environment Variables
+const envVarsContainer = document.getElementById('envVarsContainer');
+const addEnvVarBtn = document.getElementById('addEnvVarBtn');
+
+function createEnvVarRow(key = '', value = '') {
+    const row = document.createElement('div');
+    row.className = 'env-var-row';
+    
+    row.innerHTML = `
+        <input type="text" placeholder="KEY" value="${key}" class="env-key">
+        <input type="text" placeholder="VALUE" value="${value}" class="env-value">
+        <button type="button" class="remove-btn">Remove</button>
+    `;
+    
+    row.querySelector('.remove-btn').addEventListener('click', () => {
+        row.remove();
+    });
+    
+    return row;
+}
+
+function getEnvVars() {
+    const envVars = {};
+    const rows = envVarsContainer.querySelectorAll('.env-var-row');
+    rows.forEach(row => {
+        const key = row.querySelector('.env-key').value.trim();
+        const value = row.querySelector('.env-value').value.trim();
+        if (key) {
+            envVars[key] = value;
+        }
+    });
+    return envVars;
+}
+
+// Add initial empty row
+envVarsContainer.appendChild(createEnvVarRow());
+
+addEnvVarBtn.addEventListener('click', () => {
+    envVarsContainer.appendChild(createEnvVarRow());
+});
+
+document.querySelector('form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const status = document.getElementById('status');
+    const submitBtn = document.querySelector('.btn.primary');
+
+    // Disable button and show loading
+    submitBtn.disabled = true;
+    submitBtn.textContent = '🚀 Generating...';
+    status.textContent = '⏳ Processing your request...';
+    status.className = 'status';
+
+    const data = {
+        lambdaName: document.getElementById('lambdaName').value.trim(),
+        location: document.getElementById('location').value.trim() || '.',
+        inputSchema: document.getElementById('inputSchema').value.trim(),
+        outputSchema: document.getElementById('outputSchema').value.trim(),
+        mappingDoc: document.getElementById('mappingDoc').value.trim(),
+        requiredFields: document.getElementById('requiredFields').value.trim(),
+        envVars: getEnvVars(),
+    };
+
+    // Basic validation
+    if (!data.lambdaName || !data.inputSchema || !data.outputSchema) {
+        status.textContent = '❌ Please fill in all required fields (Lambda Name, Input Schema, Output Schema)';
+        status.className = 'status error';
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Generate Lambda';
+        return;
+    }
+
+    try {
+        const response = await fetch('http://localhost:5000/generate', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(data),
+        });
+
+        const result = await response.json();
+
+        if (response.ok) {
+            status.textContent = `✅ ${result.message}`;
+            status.className = 'status success';
+        } else {
+            status.textContent = `❌ Error: ${result.error}`;
+            status.className = 'status error';
+        }
+    } catch (error) {
+        status.textContent = `❌ Connection failed: ${error.message}. Make sure the agentic-ai server is running.`;
+        status.className = 'status error';
+    } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Generate Lambda';
+    }
+});
+
+document.getElementById('resetBtn').addEventListener('click', () => {
+    document.querySelector('form').reset();
+    document.getElementById('status').textContent = '';
+    document.getElementById('status').className = 'status';
+    // Reset env vars
+    envVarsContainer.innerHTML = '';
+    envVarsContainer.appendChild(createEnvVarRow());
+});
+
+document.getElementById('browseBtn').addEventListener('click', async () => {
+    if (!window.electronAPI) {
+        const status = document.getElementById('status');
+        status.textContent = '❌ Electron API not available';
+        status.className = 'status error';
+        return;
+    }
+    try {
+        const folder = await window.electronAPI.selectFolder();
+        if (folder) {
+            document.getElementById('location').value = folder;
+        }
+    } catch (error) {
+        console.error('Error selecting folder:', error);
+        const status = document.getElementById('status');
+        status.textContent = `❌ Error selecting folder: ${error.message}`;
+        status.className = 'status error';
+    }
+});
+</script>
 
 </body>
 </html>
