@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Multi Agent Lambda</title>
 
-    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
@@ -14,7 +14,7 @@
     <div class="header-banner">
         <h1>⚡ Multi Agent Lambda </h1>
         <p>Generate Multiagent Lambda project with ease</p>
-        <small style="color: rgba(255,255,255,0.7); font-size: 14px;">Ensure the agentic-ai server is running on localhost:5000</small>
+        <small>Ensure the agentic-ai server is running on localhost:5000</small>
         <button id="themeToggle" class="theme-btn">🌙 Dark Mode</button>
     </div>
 
@@ -27,16 +27,27 @@
 
         <div class="form-row">
             <div class="form-group">
-                <label for="lambdaName">Lambda Name</label>
-                <input type="text" id="lambdaName" placeholder="example-lambda-service" required>
+                <label for="lambdaFolderName">Lambda Folder Name</label>
+                <input type="text" id="lambdaFolderName" placeholder="example-lambda-service" required>
             </div>
 
             <div class="form-group">
                 <label for="location">Project Location</label>
                 <div class="input-with-button">
-                    <input type="text" id="location" placeholder="C:\\Users\\you\\projects\\">
+                    <input type="text" id="location" placeholder="C:\Users\a.e.bhatnagar\Desktop\ai_agent\agentic-ai">
                     <button type="button" id="browseBtn">Browse</button>
                 </div>
+            </div>
+        </div>
+
+        <div class="form-row">
+            <div class="form-group">
+                <label for="interfaceType">Interface Type</label>
+                <select id="interfaceType" required>
+                    <option value="">Select Interface Type</option>
+                    <option value="consumer">Consumer</option>
+                    <option value="producer">Producer</option>
+                </select>
             </div>
         </div>
 
@@ -85,7 +96,30 @@
         </div>
 
         <!-- Section 5 -->
-        <h2 class="section-title">🔧 Environment Variables</h2>
+        <h2 class="section-title">⚙️ CDK Configuration</h2>
+
+        <div class="form-row">
+            <div class="form-group">
+                <label for="memorySize">Memory Size (MB)</label>
+                <input type="number" id="memorySize" placeholder="300" value="300" min="128" max="3008">
+            </div>
+
+            <div class="form-group">
+                <label for="routeType">Route Type</label>
+                <input type="text" id="routeType" placeholder="compData_product" value="compData_product">
+            </div>
+        </div>
+
+        <h3 class="section-title" style="font-size: 18px; margin-top: 30px; margin-bottom: 20px;">🏷️ Lambda Name</h3>
+
+        <div class="form-row">
+            <div class="form-group">
+                <label for="lambdaName">Lambda Function Name</label>
+                <input type="text" id="lambdaName" placeholder="my-lambda-function" required>
+            </div>
+        </div>
+
+        <h3 class="section-title" style="font-size: 18px; margin-top: 30px; margin-bottom: 20px;">🔧 Environment Variables</h3>
 
         <div id="envVarsContainer">
             <!-- Dynamic env var fields will be added here -->
@@ -180,8 +214,14 @@ document.querySelector('form').addEventListener('submit', async (e) => {
     status.className = 'status';
 
     const data = {
+        lambdaFolderName: document.getElementById('lambdaFolderName').value.trim(),
         lambdaName: document.getElementById('lambdaName').value.trim(),
         location: document.getElementById('location').value.trim() || '.',
+        interfaceType: document.getElementById('interfaceType').value.trim(),
+        memorySize: parseInt(document.getElementById('memorySize').value) || 300,
+        routeType: document.getElementById('routeType').value.trim(),
+        sourceInterfaceName: document.getElementById('sourceInterfaceName').value.trim(),
+        targetInterfaceName: document.getElementById('targetInterfaceName').value.trim(),
         inputSchema: document.getElementById('inputSchema').value.trim(),
         outputSchema: document.getElementById('outputSchema').value.trim(),
         mappingDoc: document.getElementById('mappingDoc').value.trim(),
@@ -190,8 +230,8 @@ document.querySelector('form').addEventListener('submit', async (e) => {
     };
 
     // Basic validation
-    if (!data.lambdaName || !data.inputSchema || !data.outputSchema) {
-        status.textContent = '❌ Please fill in all required fields (Lambda Name, Input Schema, Output Schema)';
+    if (!data.lambdaFolderName || !data.lambdaName || !data.interfaceType || !data.inputSchema || !data.outputSchema) {
+        status.textContent = '❌ Please fill in all required fields (Lambda Folder Name, Lambda Function Name, Interface Type, Input Schema, Output Schema)';
         status.className = 'status error';
         submitBtn.disabled = false;
         submitBtn.textContent = 'Generate Lambda';
